@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111827">
+<title>EmprendePro — Tu negocio, un paso adelante</title>
+<style>
+:root{--bg:#f5f7fb;--ink:#182033;--muted:#68738a;--purple:#6d4aff;--purple2:#8b5cf6;--mint:#d9fff0;--line:#e7eaf2;--white:#fff;--dark:#111827}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer;border:0}.app{max-width:1120px;margin:auto;padding:18px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 2px 22px}.brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:20px;letter-spacing:-.5px}.logo{width:40px;height:40px;border-radius:14px;background:linear-gradient(135deg,#6d4aff,#a78bfa);display:grid;place-items:center;color:white;font-size:22px;box-shadow:0 7px 18px #6d4aff35}.pill{background:#e9e4ff;color:#5637d9;padding:7px 11px;border-radius:99px;font-size:12px;font-weight:750}
+.hero{background:linear-gradient(120deg,#17172e,#31206b 60%,#7047e8);color:white;border-radius:28px;padding:28px;position:relative;overflow:hidden;box-shadow:0 16px 35px #29205b20}.hero:after{content:"✦";position:absolute;right:30px;top:8px;font-size:140px;color:#ffffff0d;transform:rotate(15deg)}.hero h1{font-size:clamp(28px,5vw,46px);line-height:1.06;letter-spacing:-1.6px;margin:10px 0 12px;max-width:650px}.hero p{color:#ded9ff;max-width:600px;line-height:1.6;margin:0 0 20px}.hero .eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:1.8px;color:#c7bbff;font-weight:800}.hero-actions{display:flex;gap:10px;flex-wrap:wrap}.primary,.secondary,.ghost{padding:12px 16px;border-radius:13px;font-weight:750}.primary{background:#fff;color:#372277}.secondary{background:var(--purple);color:white}.ghost{background:#ffffff18;color:white;border:1px solid #ffffff30}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:28px 2px 14px}.section-head h2{font-size:21px;letter-spacing:-.5px;margin:0}.section-head p{color:var(--muted);margin:5px 0 0;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.tool{background:white;border:1px solid var(--line);border-radius:20px;padding:19px;box-shadow:0 5px 16px #1b244008;transition:.15s}.tool:hover{transform:translateY(-2px);box-shadow:0 12px 25px #1b24400e}.tool .emoji{width:46px;height:46px;display:grid;place-items:center;border-radius:15px;background:#f0edff;font-size:24px;margin-bottom:14px}.tool h3{margin:0 0 7px;font-size:17px}.tool p{margin:0;color:var(--muted);font-size:13px;line-height:1.5;min-height:40px}.tool button{margin-top:15px;width:100%;background:#f0edff;color:#5637d9;padding:11px;border-radius:11px;font-weight:750}
+.panel{display:none;background:white;border:1px solid var(--line);border-radius:22px;padding:22px;margin-top:18px;box-shadow:0 8px 25px #1b24400a}.panel.active{display:block}.panel-top{display:flex;align-items:start;justify-content:space-between;gap:10px}.panel h2{margin:0 0 6px;font-size:23px}.panel .desc{color:var(--muted);margin:0 0 20px;font-size:14px;line-height:1.5}.close{background:#f2f3f8;border-radius:10px;width:36px;height:36px;font-size:20px;color:#6b7280}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}.field label{font-size:13px;font-weight:750}.field input,.field textarea,.field select{border:1px solid #dfe3ee;border-radius:12px;padding:12px;background:#fbfcff;outline:none;width:100%;color:var(--ink)}.field input:focus,.field textarea:focus,.field select:focus{border-color:#8b75ff;box-shadow:0 0 0 3px #6d4aff15}.field textarea{min-height:100px;resize:vertical}.generate{margin-top:16px;background:var(--purple);color:white;border-radius:12px;padding:13px 18px;font-weight:800;width:100%}.result{display:none;background:#f8f7ff;border:1px solid #e5dfff;border-radius:15px;padding:17px;margin-top:17px;white-space:pre-wrap;line-height:1.65;font-size:14px}.result.show{display:block}.result h3{margin:0 0 9px;font-size:15px}.result-actions{display:flex;gap:9px;margin-top:12px;flex-wrap:wrap}.smallbtn{padding:9px 12px;background:white;border:1px solid #ded8ff;color:#5336c9;border-radius:10px;font-weight:700;font-size:13px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 8px}.step{border:1px solid var(--line);background:#fff;border-radius:17px;padding:16px}.step b{display:block;margin-bottom:6px;font-size:14px}.step span{font-size:12px;color:var(--muted);line-height:1.5}.footer{text-align:center;color:var(--muted);font-size:12px;padding:24px 0 12px;line-height:1.6}
+@media(max-width:760px){.app{padding:13px}.hero{padding:23px;border-radius:23px}.grid{grid-template-columns:1fr 1fr}.tool{padding:15px}.tool p{min-height:58px}.steps{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.top{padding-bottom:15px}.pill{font-size:11px}}
+@media(max-width:430px){.grid{grid-template-columns:1fr}.tool p{min-height:0}.brand{font-size:18px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand"><div class="logo">↗</div><span>EmprendePro</span></div>
+    <span class="pill">Tu copiloto emprendedor ✨</span>
+  </header>
+  <section class="hero">
+    <div class="eyebrow">MENOS VUELTAS, MÁS IDEAS</div>
+    <h1>Tu idea merece convertirse en un negocio.</h1>
+    <p>Crea textos para vender, ideas de negocio, publicaciones y cálculos para empezar a emprender con lo que tienes hoy.</p>
+    <div class="hero-actions">
+      <button class="primary" onclick="openTool('idea')">🚀 Crear una idea de negocio</button>
+      <button class="ghost" onclick="openTool('marketing')">✍️ Crear publicidad</button>
+    </div>
+  </section>
+
+  <div class="section-head"><div><h2>¿Qué necesitas hoy?</h2><p>Elige una herramienta para empezar.</p></div></div>
+  <section class="grid">
+    <article class="tool"><div class="emoji">💡</div><h3>Ideas de negocio</h3><p>Encuentra ideas según tus habilidades y presupuesto.</p><button onclick="openTool('idea')">Crear idea</button></article>
+    <article class="tool"><div class="emoji">📣</div><h3>Publicidad que vende</h3><p>Prepara textos para WhatsApp, Instagram y TikTok.</p><button onclick="openTool('marketing')">Crear anuncio</button></article>
+    <article class="tool"><div class="emoji">🛍️</div><h3>Descripción de producto</h3><p>Presenta tus productos de forma clara y atractiva.</p><button onclick="openTool('product')">Crear descripción</button></article>
+    <article class="tool"><div class="emoji">💰</div><h3>Calculadora de ganancias</h3><p>Calcula cuánto te queda después de los costos.</p><button onclick="openTool('profit')">Calcular</button></article>
+    <article class="tool"><div class="emoji">🗓️</div><h3>Plan de 7 días</h3><p>Organiza pasos pequeños para poner a prueba tu idea.</p><button onclick="openTool('plan')">Crear mi plan</button></article>
+    <article class="tool"><div class="emoji">🎯</div><h3>Cliente ideal</h3><p>Define a quién ayudas y cómo puedes llegar a esa persona.</p><button onclick="openTool('customer')">Conocer mi cliente</button></article>
+  </section>
+
+  <section class="panel" id="panel">
+    <div class="panel-top"><div><h2 id="panelTitle">Herramienta</h2><p class="desc" id="panelDesc"></p></div><button class="close" aria-label="Cerrar" onclick="closePanel()">×</button></div>
+    <div id="fields" class="formgrid"></div>
+    <button class="generate" id="generateBtn" onclick="generate()">✨ Crear resultado</button>
+    <div class="result" id="result"><h3>Tu resultado</h3><div id="resultText"></div><div class="result-actions"><button class="smallbtn" onclick="copyResult()">Copiar texto</button><button class="smallbtn" onclick="downloadResult()">Guardar .txt</button></div></div>
+  </section>
+
+  <section class="trial" style="margin-top:22px;background:linear-gradient(120deg,#f0edff,#ffffff);border:1px solid #ded6ff;border-radius:24px;padding:22px">
+    <div style="display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap">
+      <div style="font-size:30px;background:#fff;border-radius:15px;width:54px;height:54px;display:grid;place-items:center">🎁</div>
+      <div style="flex:1;min-width:220px">
+        <div style="font-size:11px;font-weight:850;letter-spacing:1.5px;color:#6d4aff">PRUEBA GRATUITA</div>
+        <h2 style="margin:5px 0 8px;font-size:25px;letter-spacing:-.7px">Prueba EmprendePro Premium durante 7 días</h2>
+        <p style="margin:0;color:#68738a;line-height:1.6;font-size:14px">Explora las herramientas premium antes de decidir. Te avisaremos cuando se acerque el final de la prueba y podrás elegir si quieres continuar.</p>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:18px">
+      <div style="background:#fff;border:1px solid #e7eaf2;border-radius:16px;padding:16px">
+        <div style="font-size:13px;color:#68738a;font-weight:700">Días 1–7</div>
+        <div style="font-size:24px;font-weight:850;margin:4px 0">Gratis</div>
+        <div style="font-size:12px;color:#68738a">Prueba las funciones disponibles sin pagar durante el periodo de prueba.</div>
+      </div>
+      <div style="background:#fff;border:1px solid #e7eaf2;border-radius:16px;padding:16px">
+        <div style="font-size:13px;color:#68738a;font-weight:700">Después de la prueba</div>
+        <div style="font-size:24px;font-weight:850;margin:4px 0">$19.900 COP<span style="font-size:12px;font-weight:600;color:#68738a"> / mes</span></div>
+        <div style="font-size:12px;color:#68738a">Precio inicial sugerido para validar si los emprendedores están dispuestos a pagar.</div>
+      </div>
+    </div>
+    <button class="secondary" style="margin-top:15px;width:100%" onclick="showTrialInfo()">Quiero probar los 7 días gratis</button>
+    <div id="trialInfo" style="display:none;margin-top:12px;background:#fff;border:1px solid #ded6ff;border-radius:13px;padding:13px;font-size:13px;line-height:1.6;color:#4c426f">Esta es una demostración del plan. La prueba todavía no se activa ni se realiza ningún cobro desde este prototipo. Para lanzarla de verdad necesitaremos cuentas de usuario, control seguro de fechas y un proveedor de pagos con aceptación expresa del usuario. El precio es una propuesta inicial, no definitivo.</div>
+  </section>
+
+  <div class="section-head"><div><h2>Empieza pequeño, aprende rápido</h2><p>No necesitas tener todo resuelto desde el primer día.</p></div></div>
+  <section class="steps">
+    <div class="step"><b>01 · Cuéntanos tu idea</b><span>Describe qué quieres vender o qué problema quieres resolver.</span></div>
+    <div class="step"><b>02 · Prepara algo para probar</b><span>Crea una publicación, habla con posibles clientes y escucha sus opiniones.</span></div>
+    <div class="step"><b>03 · Mejora con resultados</b><span>Antes de invertir dinero, comprueba si alguien realmente lo necesita.</span></div>
+  </section>
+  <div class="footer">Prototipo inicial de EmprendePro · Las herramientas de esta demo generan ejemplos en tu dispositivo; todavía no están conectadas a una IA externa ni guardan tus datos en una cuenta.</div>
+</div>
+<script>
+const configs={
+idea:{title:"💡 Encuentra una idea de negocio",desc:"Cuéntanos un poco sobre ti y recibe ideas prácticas para validar.",fields:[["skill","¿Qué sabes hacer o qué te gusta?","input","Ej. cocinar, editar videos, vender ropa"],["budget","Presupuesto inicial","select",["$0","Menos de $50","$50–$200","Más de $200"]],["time","Tiempo disponible al día","select",["30 minutos","1–2 horas","3–4 horas","Tiempo completo"]],["market","¿A quién te gustaría vender?","input","Ej. estudiantes, familias, negocios"]]},
+marketing:{title:"📣 Crea publicidad para redes",desc:"Prepara un texto promocional adaptado al canal que elijas.",fields:[["product","¿Qué vendes?","input","Nombre y detalles del producto"],["benefit","Beneficio principal","input","¿Qué lo hace útil o especial?"],["channel","Dónde publicarás","select",["WhatsApp","Instagram","TikTok","Facebook"]],["tone","Estilo del anuncio","select",["Cercano y natural","Elegante y profesional","Divertido","Directo y vendedor"]]]},
+product:{title:"🛍️ Descripción de producto",desc:"Convierte los detalles de tu producto en una descripción clara.",fields:[["product","Producto","input","Ej. termo de acero"],["features","Características","textarea","Material, tamaño, color, uso…"],["audience","Cliente al que va dirigido","input","¿Quién lo compraría?"],["tone","Tono","select",["Cercano","Elegante","Juvenil","Profesional"]]]},
+profit:{title:"💰 Calcula tus ganancias",desc:"Introduce los valores por unidad para calcular el margen estimado.",fields:[["price","Precio de venta por unidad (COP)","number",""],["cost","Costo del producto por unidad (COP)","number",""],["extra","Otros costos por unidad (COP)","number",""],["quantity","Unidades que esperas vender","number",""]]},
+plan:{title:"🗓️ Tu plan de acción de 7 días",desc:"Crea una ruta sencilla para poner a prueba tu idea sin gastar de más.",fields:[["idea","Tu idea o producto","input","¿Qué quieres ofrecer?"],["customer","Cliente al que quieres llegar","input","¿Quién lo necesita?"],["goal","Meta para esta semana","input","Ej. hablar con 10 posibles clientes"]]},
+customer:{title:"🎯 Define tu cliente ideal",desc:"Aclara a quién le vendes y dónde puedes encontrarle.",fields:[["product","¿Qué vendes o quieres ofrecer?","input","Describe tu producto o servicio"],["area","Dónde venderás","input","Ej. mi barrio, Colombia, por internet"],["price","Rango de precio","input","Ej. económico, medio, premium"],["problem","¿Qué problema resuelves?","input","¿Qué necesidad tiene tu cliente?"]]}
+};
+let current="";
+function showTrialInfo(){const el=document.getElementById('trialInfo');el.style.display=el.style.display==='block'?'none':'block'}
+function openTool(id){current=id;const c=configs[id];document.getElementById('panel').classList.add('active');document.getElementById('panelTitle').textContent=c.title;document.getElementById('panelDesc').textContent=c.desc;document.getElementById('result').classList.remove('show');const box=document.getElementById('fields');box.innerHTML="";
+c.fields.forEach(f=>{const wrap=document.createElement('div');wrap.className='field';if(f[2]==='textarea')wrap.classList.add('full');const lab=document.createElement('label');lab.htmlFor='f_'+f[0];lab.textContent=f[1];wrap.appendChild(lab);let el;
+if(f[2]==='select'){el=document.createElement('select');f[3].forEach(v=>{const o=document.createElement('option');o.textContent=v;o.value=v;el.appendChild(o)});}
+else{el=document.createElement(f[2]==='textarea'?'textarea':'input');el.type=f[2]==='number'?'number':'text';if(f[2]==='number'){el.min='0';el.step='any'}el.placeholder=f[3]||'';}
+el.id='f_'+f[0];el.name=f[0];wrap.appendChild(el);box.appendChild(wrap);});
+document.getElementById('panel').scrollIntoView({behavior:'smooth',block:'start'});}
+function val(k){const el=document.getElementById('f_'+k);return el?el.value.trim():''}
+function money(n){return new Intl.NumberFormat('es-CO',{style:'currency',currency:'COP',maximumFractionDigits:0}).format(n)}
+function generate(){let out='';
+if(current==='profit'){const p=Number(val('price'))||0,c=Number(val('cost'))||0,e=Number(val('extra'))||0,q=Number(val('quantity'))||0;const unit=p-c-e,total=unit*q,margin=p?unit/p*100:0;out=`Precio de venta por unidad: ${money(p)}\nCosto + otros gastos: ${money(c+e)}\n\nGanancia estimada por unidad: ${money(unit)}\nMargen estimado: ${margin.toFixed(1)}%\nGanancia estimada por ${q} unidades: ${money(total)}\n\nImportante: es una estimación. Incluye impuestos, transporte, comisiones y otros costos que apliquen a tu negocio.`;}
+if(current==='idea'){const s=val('skill')||'tus habilidades';const b=val('budget')||'$0';const t=val('time')||'1–2 horas';const m=val('market')||'personas de tu entorno';out=`TRES IDEAS PARA EXPLORAR\n\n1. Servicio basado en ${s}: empieza ofreciendo una versión sencilla a conocidos y pide recomendaciones.\n\n2. Producto por encargo: publica muestras o un catálogo pequeño y compra materiales solo cuando confirmes pedidos.\n\n3. Contenido o ayuda digital: crea piezas sencillas para pequeños negocios, como publicaciones, menús o catálogos.\n\nTU PRIMERA PRUEBA\n• Presupuesto declarado: ${b}\n• Tiempo disponible: ${t}\n• Público inicial: ${m}\n• Hoy: habla con 5 posibles clientes y pregúntales qué necesitan y cuánto pagarían.\n• Antes de invertir: intenta conseguir interés real o un primer pedido.\n\nSon ideas iniciales, no una garantía de ingresos. Escoge la que puedas probar con menor costo.`;}
+if(current==='marketing'){const p=val('product')||'nuestro producto';const b=val('benefit')||'una solución práctica para tu día a día';const ch=val('channel')||'redes sociales';const tone=val('tone')||'Cercano y natural';let start=tone.includes('Divertido')?'¡Ojo a esto! 👀':tone.includes('Elegante')?'Una opción pensada para quienes valoran la calidad.':tone.includes('Directo')?'¡Ya disponible!':'¡Tenemos algo para ti! 💜';out=`${start}\n\n✨ ${p}\n\n${b.charAt(0).toUpperCase()+b.slice(1)}.\n\n📩 Escríbenos para conocer detalles y disponibilidad.\n\nPublicado para: ${ch}\n\nAntes de publicar, añade el precio real, fotos propias y condiciones de entrega. No prometas beneficios que no puedas demostrar.`;}
+if(current==='product'){const p=val('product')||'Tu producto';const f=val('features')||'Diseñado para acompañarte en tu día a día';const a=val('audience')||'quienes buscan una opción práctica';const t=val('tone')||'Cercano';out=`${p} ✨\n\n${f}\n\nIdeal para ${a}. ${t==='Elegante'?'Un detalle que combina estilo y funcionalidad.':t==='Juvenil'?'Dale un toque especial a tu día.':t==='Profesional'?'Una alternativa funcional para tus necesidades.':'Una opción práctica que puede hacerte la vida más fácil.'}\n\n📩 Contáctanos para consultar precio, disponibilidad y entrega.\n\nRevisa que todas las características descritas sean correctas antes de publicar.`;}
+if(current==='plan'){const i=val('idea')||'tu idea';const c=val('customer')||'tu público potencial';const g=val('goal')||'hablar con 10 posibles clientes';out=`DÍA 1 · Define qué problema resuelve ${i}.\nDÍA 2 · Describe a tu cliente: ${c}.\nDÍA 3 · Revisa alternativas y competidores gratuitos.\nDÍA 4 · Crea una muestra sencilla o una publicación.\nDÍA 5 · Enséñala a posibles clientes y pregunta qué mejorarían.\nDÍA 6 · Prueba tu oferta y pregunta si pagarían por ella.\nDÍA 7 · Revisa resultados y decide el siguiente paso.\n\nMETA DE LA SEMANA: ${g}.\n\nRegla: valida el interés antes de gastar dinero.`;}
+if(current==='customer'){const p=val('product')||'tu producto';const a=val('area')||'internet y tu comunidad';const pr=val('price')||'un precio acorde al valor ofrecido';const problem=val('problem')||'una necesidad concreta';out=`CLIENTE IDEAL PARA ${p.toUpperCase()}\n\nNecesidad principal: ${problem}.\nZona o canal: ${a}.\nPosicionamiento de precio: ${pr}.\n\nDÓNDE ENCONTRARLE\n• Comunidades y grupos relacionados con esa necesidad.\n• Contactos y negocios de tu entorno, respetando sus reglas.\n• Publicaciones útiles que respondan preguntas frecuentes.\n\nPREGUNTA PARA VALIDAR\n“¿Cómo resuelves actualmente este problema y qué mejorarías de las opciones que ya existen?”\n\nHabla con personas reales y ajusta este perfil según lo que aprendas.`;}
+document.getElementById('resultText').textContent=out;document.getElementById('result').classList.add('show');document.getElementById('result').scrollIntoView({behavior:'smooth',block:'nearest'});}
+function copyResult(){const t=document.getElementById('resultText').textContent;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>alert('Texto copiado')).catch(()=>fallbackCopy(t));}else fallbackCopy(t)}
+function fallbackCopy(t){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();alert('Texto copiado')}
+function downloadResult(){const t=document.getElementById('resultText').textContent;const blob=new Blob([t],{type:'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mi-resultado-emprendepro.txt';a.click();URL.revokeObjectURL(a.href)}
+function closePanel(){document.getElementById('panel').classList.remove('active')}
+</script>
+</body>
+</html>
